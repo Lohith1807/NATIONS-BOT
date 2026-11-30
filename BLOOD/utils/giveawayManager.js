@@ -229,6 +229,8 @@ function buildGiveawayEmbed(gw) {
     const timeLabel = isEnded ? 'Ended' : 'Ends';
     const ts = Math.floor((isEnded && gw.endedAt ? gw.endedAt : gw.endsAt) / 1000);
 
+    const claimTimeText = gw.claimTime || '24h';
+
     return new EmbedBuilder()
         .setTitle('Blood Alliance Giveaway')
         .setColor(isEnded ? '#95A5A6' : '#F1C40F')
@@ -237,7 +239,8 @@ function buildGiveawayEmbed(gw) {
             (gw.description ? `${gw.description}\n\n` : '') +
             `${getEmoji('book')} **${timeLabel}:** <t:${ts}:R> (<t:${ts}:f>)\n` +
             `${getEmoji('gob')} **Entries:** ${(gw.participants || []).length}\n` +
-            `${getEmoji('crown')} **Hosted by:** <@${gw.createdBy}>`
+            `${getEmoji('crown')} **Hosted by:** <@${gw.createdBy}>\n\n` +
+            `${getEmoji('alaram')} **Claim Window:** Collect your giveaway within **${claimTimeText}** after it ends.`
         )
         .setFooter({ text: `Giveaway ID: ${gw.id}` })
         .setTimestamp(gw.endsAt);
