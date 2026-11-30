@@ -391,11 +391,12 @@ function buildWinnerAnnouncementEmbed(gw, winners) {
         .setTimestamp();
 }
 
-function buildClaimButton(giveawayId) {
+function buildClaimButton(giveawayId, disabled = false) {
     const btn = new ButtonBuilder()
         .setCustomId(`giveaway_claim:${giveawayId}`)
-        .setLabel('Claim Giveaway')
-        .setStyle(ButtonStyle.Success);
+        .setLabel(disabled ? 'Giveaway Claimed' : 'Claim Giveaway')
+        .setStyle(disabled ? ButtonStyle.Secondary : ButtonStyle.Success)
+        .setDisabled(disabled);
 
     const giftEmoji = getEmojiObject('gift');
     if (giftEmoji) btn.setEmoji(giftEmoji);

@@ -25,6 +25,7 @@ const {
     buildEnterButton,
     buildAdminConfirmEmbed,
     buildAdminConfirmButtons,
+    buildClaimButton,
     confirmGiveawayWinners,
     announceRerolledWinners,
     rerollPendingWinners,
@@ -267,6 +268,15 @@ async function handleGiveawayInteractions(interaction) {
             });
 
             recordClaimTicket(gw.id, interaction.user.id, ticketChannel.id);
+
+            // Disable the Claim Giveaway button once all winners have opened their claim tickets
+            const updatedGw = getGiveaway(gw.id);
+            const allClaimed = winners.length > 0 && winners.every(uid => Boolean(updatedGw?.claimTickets?.[uid]));
+            if (allClaimed && interaction.message && typeof interaction.message.edit === 'function') {
+                await interaction.message.edit({
+                    components: [buildClaimButton(gw.id, true)],
+                }).catch(() => {});
+            }
 
             const welcomeEmbed = new EmbedBuilder()
                 .setTitle(`Giveaway Claim Ticket — ${gw.id}`)
