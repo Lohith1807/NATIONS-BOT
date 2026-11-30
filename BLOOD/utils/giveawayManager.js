@@ -119,6 +119,16 @@ function updateGiveawayMessageId(giveawayId, messageId) {
     }
 }
 
+function setGiveawayExtras(giveawayId, extras) {
+    if (!extras || typeof extras !== 'object') return null;
+    const giveaways = loadGiveaways();
+    const gw = giveaways.find(g => String(g.id).toUpperCase() === String(giveawayId).toUpperCase());
+    if (!gw) return null;
+    Object.assign(gw, extras);
+    saveGiveaways(giveaways);
+    return gw;
+}
+
 function addParticipant(giveawayId, userId) {
     const giveaways = loadGiveaways();
     const gw = giveaways.find(g => String(g.id).toUpperCase() === String(giveawayId).toUpperCase());
@@ -794,6 +804,7 @@ module.exports = {
     getGuildGiveaways,
     createGiveaway,
     updateGiveawayMessageId,
+    setGiveawayExtras,
     addParticipant,
     setManualWinner,
     resetWinnerSelection,
